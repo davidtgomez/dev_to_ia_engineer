@@ -46,6 +46,12 @@ hf = [
 
 [tool.uv]
 package = false
+# cryptography (la trae pdfplumber) no publica wheels para Mac Intel desde la 49: sin este límite,
+# `uv sync` intenta compilarla y exige Rust y OpenSSL. El resto de plataformas no cambia.
+constraint-dependencies = [
+    "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "cryptography>=49; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+]
 
 [tool.uv.workspace]
 members = ["packages/*"]
